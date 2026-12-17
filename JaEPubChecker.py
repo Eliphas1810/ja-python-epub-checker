@@ -75,7 +75,7 @@ def check_epub():
         for epub_path in epub_path_list:
             current_epub = epub_path
 
-            if os.path.exists(epub_path) == False:
+            if os.path.exists(epub_path) is False:
                 message_string_var.set("NG: 電子書籍(ePub)ファイルを選択し直してください。")
                 current_epub_string_var.set(current_epub)
                 current_file_string_var.set("")
@@ -183,7 +183,7 @@ def check_epub():
                         message_string_var.set("NG: 電子書籍(ePub)であるzipファイル内に拡張子が推奨の.xhtmlではない(X)HTMLファイルが存在します。")
                         current_epub_string_var.set(current_epub)
                         current_file_string_var.set(current_file)
-                        current_line_string_var.set(epub_zip_path)
+                        current_line_string_var.set("")
                         return
 
 
@@ -191,7 +191,7 @@ def check_epub():
 
                 current_file = zip_file_namelist[0]
 
-                if re.match("^/?mimetype$", zip_file_namelist[0]) == None:
+                if re.match("^/?mimetype$", zip_file_namelist[0]) is None:
                     message_string_var.set("NG: 電子書籍(ePub)内の最初がmimetypeファイルではありません。")
                     current_epub_string_var.set(current_epub)
                     current_file_string_var.set(current_file)
@@ -247,7 +247,7 @@ def check_epub():
                 for opf_path in opf_path_list:
                     current_file = opf_path
 
-                    if (opf_path in zip_file_namelist) == False and (("/" + opf_path) in zip_file_namelist) == False:
+                    if (opf_path in zip_file_namelist) is False and (("/" + opf_path) in zip_file_namelist) is False:
                         message_string_var.set("NG: META-INF/container.xmlで指定されているopfが存在しません。")
                         current_epub_string_var.set(current_epub)
                         current_file_string_var.set(current_file)
@@ -267,7 +267,7 @@ def check_epub():
                     dc_date_list = opf_dom.xpath("//dc:date", namespaces={"dc": "http://purl.org/dc/elements/1.1/"})
                     for dc_date in dc_date_list:
                         dc_date_text = dc_date.text
-                        if re.match("^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\Z$", dc_date_text) != None:
+                        if re.match("^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$", dc_date_text) is None:
                             print("WARNING: opfのdc:date要素タグの内容が例えば2001-02-03T04:05:06Zという推奨の形式ではありません。エラーの可能性が有ります。")
                             print(dc_date_text)
 
@@ -281,9 +281,8 @@ def check_epub():
                         opf_item_href_list.append(uri)
 
 
-                        if uri in zip_file_namelist == False:
-                            if ("/" + uri) in zip_file_namelist == False:
-                                print("WARNING: opfのitem要素タグのhrefに指定のファイルが電子書籍(ePub)であるzipファイル内に無いです。エラーの可能性が有ります。")
+                        if (uri in zip_file_namelist) is False and (("/" + uri) in zip_file_namelist) is False:
+                            print("WARNING: opfのitem要素タグのhrefに指定のファイルが電子書籍(ePub)であるzipファイル内に無いです。エラーの可能性が有ります。")
 
 
                         if re.match("^.+\\.[xX][hH][tT][mM][lL]$", uri) != None:
@@ -380,10 +379,10 @@ def check_epub():
                         #
                         # 拡張子が無いのでファイルかディレクトリか区別が不可能な場合
                         #
-                        if re.match("^[^/]+$|^.*/[^/]+$", zip_file_path) != None:
+                        if re.match("^[^/\\.]+$|^.*/[^/\\.]+$", zip_file_path) != None:
                             continue
 
-                        if (zip_file_path in opf_item_href_list) == False and (("/" + zip_file_path) in opf_item_href_list) == False:
+                        if (zip_file_path in opf_item_href_list) is False and (("/" + zip_file_path) in opf_item_href_list) is False:
                             message_string_var.set("NG: 電子書籍(ePub)であるzipファイル内のファイルがopfのitem要素タグのhref属性で指定されていません。")
                             current_epub_string_var.set(current_epub)
                             current_file_string_var.set(current_file)
