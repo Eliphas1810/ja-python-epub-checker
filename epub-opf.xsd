@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://purl.org/dc/elements/1.1/" xmlns:opf="http://www.idpf.org/2007/opf" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <xsd:import namespace="http://www.idpf.org/2007/opf" schemaLocation="opf.xsd"/>
+  <xsd:import namespace="http://www.w3.org/XML/1998/namespace" schemaLocation="xml.xsd"/>
+  <xsd:element name="identifier">
+    <xsd:complexType mixed="true">
+      <xsd:attribute name="id"/>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="title">
+    <xsd:complexType mixed="true">
+      <xsd:attribute name="id"/>
+      <xsd:attribute name="dir">
+        <xsd:simpleType>
+          <xsd:restriction base="xsd:token">
+            <xsd:enumeration value="ltr"/>
+            <xsd:enumeration value="rtl"/>
+          </xsd:restriction>
+        </xsd:simpleType>
+      </xsd:attribute>
+      <xsd:attribute ref="xml:lang"/>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="language">
+    <xsd:complexType mixed="true">
+      <xsd:attribute name="id"/>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="creator">
+    <xsd:complexType mixed="true">
+      <xsd:attribute name="id"/>
+      <xsd:attribute name="dir">
+        <xsd:simpleType>
+          <xsd:restriction base="xsd:token">
+            <xsd:enumeration value="ltr"/>
+            <xsd:enumeration value="rtl"/>
+          </xsd:restriction>
+        </xsd:simpleType>
+      </xsd:attribute>
+      <xsd:attribute ref="xml:lang"/>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="publisher">
+    <xsd:complexType mixed="true">
+      <xsd:attribute name="id"/>
+      <xsd:attribute name="dir">
+        <xsd:simpleType>
+          <xsd:restriction base="xsd:token">
+            <xsd:enumeration value="ltr"/>
+            <xsd:enumeration value="rtl"/>
+          </xsd:restriction>
+        </xsd:simpleType>
+      </xsd:attribute>
+      <xsd:attribute ref="xml:lang"/>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="date">
+    <xsd:complexType mixed="true">
+      <xsd:attribute name="id"/>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="contributor">
+    <xsd:complexType mixed="true">
+      <xsd:attribute name="id"/>
+      <xsd:attribute name="dir">
+        <xsd:simpleType>
+          <xsd:restriction base="xsd:token">
+            <xsd:enumeration value="ltr"/>
+            <xsd:enumeration value="rtl"/>
+          </xsd:restriction>
+        </xsd:simpleType>
+      </xsd:attribute>
+      <xsd:attribute ref="xml:lang"/>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="coverage">
+    <xsd:complexType mixed="true">
+      <xsd:attribute name="id"/>
+      <xsd:attribute name="dir">
+        <xsd:simpleType>
+          <xsd:restriction base="xsd:token">
+            <xsd:enumeration value="ltr"/>
+            <xsd:enumeration value="rtl"/>
+          </xsd:restriction>
+        </xsd:simpleType>
+      </xsd:attribute>
+      <xsd:attribute ref="xml:lang"/>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="description">
+    <xsd:complexType mixed="true">
+      <xsd:attribute name="id"/>
+      <xsd:attribute name="dir">
+        <xsd:simpleType>
+          <xsd:restriction base="xsd:token">
+            <xsd:enumeration value="ltr"/>
+            <xsd:enumeration value="rtl"/>
+          </xsd:restriction>
+        </xsd:simpleType>
+      </xsd:attribute>
+      <xsd:attribute ref="xml:lang"/>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="format">
+    <xsd:complexType mixed="true">
+      <xsd:attribute name="id"/>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="relation">
+    <xsd:complexType mixed="true">
+      <xsd:attribute name="id"/>
+      <xsd:attribute name="dir">
+        <xsd:simpleType>
+          <xsd:restriction base="xsd:token">
+            <xsd:enumeration value="ltr"/>
+            <xsd:enumeration value="rtl"/>
+          </xsd:restriction>
+        </xsd:simpleType>
+      </xsd:attribute>
+      <xsd:attribute ref="xml:lang"/>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="rights">
+    <xsd:complexType mixed="true">
+      <xsd:attribute name="id"/>
+      <xsd:attribute name="dir">
+        <xsd:simpleType>
+          <xsd:restriction base="xsd:token">
+            <xsd:enumeration value="ltr"/>
+            <xsd:enumeration value="rtl"/>
+          </xsd:restriction>
+        </xsd:simpleType>
+      </xsd:attribute>
+      <xsd:attribute ref="xml:lang"/>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="source">
+    <xsd:complexType mixed="true">
+      <xsd:attribute name="id"/>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="subject">
+    <xsd:complexType mixed="true">
+      <xsd:attribute name="id"/>
+      <xsd:attribute name="dir">
+        <xsd:simpleType>
+          <xsd:restriction base="xsd:token">
+            <xsd:enumeration value="ltr"/>
+            <xsd:enumeration value="rtl"/>
+          </xsd:restriction>
+        </xsd:simpleType>
+      </xsd:attribute>
+      <xsd:attribute ref="xml:lang"/>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="type">
+    <xsd:complexType mixed="true">
+      <xsd:attribute name="id"/>
+    </xsd:complexType>
+  </xsd:element>
+</xsd:schema>

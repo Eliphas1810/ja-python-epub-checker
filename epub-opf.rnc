@@ -1,0 +1,286 @@
+default namespace = "http://www.idpf.org/2007/opf"
+
+namespace xsd = "http://www.w3.org/2001/XMLSchema"
+
+namespace xml = "http://www.w3.org/XML/1998/namespace"
+
+namespace dc = "http://purl.org/dc/elements/1.1/"
+
+
+
+
+start = Package
+
+
+
+
+Package = element package {
+    attribute unique-identifier { text },
+    attribute version { "3.0" },
+    attribute id { text }?,
+    attribute dir { "ltr" | "rtl" }?,
+    attribute xml:lang { xsd:language }?,
+    attribute prefix { text }?,
+
+    Metadata,
+    Manifest,
+    Spine,
+    Guide?,
+    Bindings?,
+    Collection*
+}
+
+
+Metadata = element metadata {
+
+    DcIdentifier+ & 
+    DcTitle+ & 
+    DcLanguage+ & 
+    DcCreator* & 
+    DcPublisher* & 
+    DcDate* & 
+    DcContributor* & 
+    DcCoverage* & 
+    DcDescription* & 
+    DcFormat* & 
+    DcRelation* & 
+    DcRights* & 
+    DcSource* & 
+    DcSubject* & 
+    DcType* & 
+    Meta+ & 
+    Link*
+}
+
+
+
+
+DcIdentifier = element dc:identifier {
+    attribute id { text }?,
+
+    text
+}
+
+
+DcTitle = element dc:title {
+    attribute id { text }?,
+    attribute dir { "ltr" | "rtl" }?,
+    attribute xml:lang { xsd:language }?,
+
+    text
+}
+
+
+DcLanguage = element dc:language {
+    attribute id { text }?,
+
+    text
+}
+
+
+Meta = element meta {
+    attribute property { text }?,
+    attribute refines { text }?,
+    attribute scheme { text }?,
+    attribute id { text }?,
+    attribute dir { "ltr" | "rtl" }?,
+    attribute xml:lang { xsd:language }?,
+
+    attribute name { text }?,
+    attribute content { text }?,
+
+    text
+}
+
+
+DcCreator = element dc:creator {
+    attribute id { text }?,
+    attribute dir { "ltr" | "rtl" }?,
+    attribute xml:lang { xsd:language }?,
+
+    text
+}
+
+
+DcPublisher = element dc:publisher {
+    attribute id { text }?,
+    attribute dir { "ltr" | "rtl" }?,
+    attribute xml:lang { xsd:language }?,
+
+    text
+}
+
+
+DcDate = element dc:date {
+    attribute id { text }?,
+
+    text
+}
+
+
+DcContributor = element dc:contributor {
+    attribute id { text }?,
+    attribute dir { "ltr" | "rtl" }?,
+    attribute xml:lang { xsd:language }?,
+
+    text
+}
+
+
+DcCoverage = element dc:coverage {
+    attribute id { text }?,
+    attribute dir { "ltr" | "rtl" }?,
+    attribute xml:lang { xsd:language }?,
+
+    text
+}
+
+
+DcDescription = element dc:description {
+    attribute id { text }?,
+    attribute dir { "ltr" | "rtl" }?,
+    attribute xml:lang { xsd:language }?,
+
+    text
+}
+
+
+DcFormat = element dc:format {
+    attribute id { text }?,
+
+    text
+}
+
+
+DcRelation = element dc:relation {
+    attribute id { text }?,
+    attribute dir { "ltr" | "rtl" }?,
+    attribute xml:lang { xsd:language }?,
+
+    text
+}
+
+
+DcRights = element dc:rights {
+    attribute id { text }?,
+    attribute dir { "ltr" | "rtl" }?,
+    attribute xml:lang { xsd:language }?,
+
+    text
+}
+
+
+DcSource = element dc:source {
+    attribute id { text }?,
+
+    text
+}
+
+
+DcSubject = element dc:subject {
+    attribute id { text }?,
+    attribute dir { "ltr" | "rtl" }?,
+    attribute xml:lang { xsd:language }?,
+
+    text
+}
+
+
+DcType = element dc:type {
+    attribute id { text }?,
+
+    text
+}
+
+
+Link = element link {
+    attribute rel { text },
+    attribute href { xsd:anyURI },
+    attribute media-type { text }?,
+    attribute id { text }?,
+    attribute properties { text }?,
+    attribute refines { text }?,
+
+    empty
+}
+
+
+Manifest = element manifest {
+    attribute id { text }?,
+
+    Item+
+}
+
+
+Item = element item {
+    attribute id { text }?,
+    attribute href { xsd:anyURI },
+    attribute media-type { text },
+    attribute fallback { text }?,
+    attribute media-overlay { text }?,
+    attribute properties { text }?,
+
+    empty
+}
+
+
+Spine = element spine {
+    attribute page-progression-direction { "default" | "ltr" | "rtl" }?,
+    attribute id { text }?,
+    attribute toc { text }?,
+
+    Itemref+
+}
+
+
+Itemref = element itemref {
+    attribute idref { text },
+    attribute linear { "yes" | "no" }?,
+    attribute properties { text }?,
+    attribute id { text }?,
+
+    empty
+}
+
+
+Collection = element collection {
+    attribute role { text },
+    attribute id { text }?,
+    attribute dir { "ltr" | "rtl" }?,
+    attribute xml:lang { xsd:language }?,
+
+    Metadata?,
+    Collection*,
+    Link*
+}
+
+
+Guide = element guide {
+    attribute id { text }?,
+
+    Reference+
+}
+
+
+Reference = element reference {
+    attribute id { text }?,
+    attribute type { text }?,
+    attribute title { text }?,
+    attribute href { xsd:anyURI }?,
+
+    empty
+}
+
+
+Bindings = element bindings {
+
+    MediaType+
+}
+
+
+MediaType = element mediaType {
+    attribute media-type { text }?,
+    attribute handler { text }?,
+
+    empty
+}

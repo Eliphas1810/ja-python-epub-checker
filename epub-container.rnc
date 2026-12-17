@@ -1,0 +1,45 @@
+default namespace = "urn:oasis:names:tc:opendocument:xmlns:container"
+
+
+
+
+start = Container
+
+
+
+
+Container = element container {
+    attribute version { "1.0" },
+
+    Rootfiles,
+    Links?
+}
+
+
+Rootfiles = element rootfiles {
+
+    Rootfile+
+}
+
+
+Rootfile = element rootfile {
+    attribute full-path { xsd:anyURI },
+    attribute media-type { "application/oebps-package+xml" },
+
+    empty
+}
+
+
+Links = element links {
+
+    Link+
+}
+
+
+Link = element link {
+    attribute href { xsd:anyURI },
+    attribute rel { text },
+    attribute media-type { text }?,
+
+    empty
+}

@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://www.idpf.org/2007/opf" xmlns:opf="http://www.idpf.org/2007/opf" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <xsd:import namespace="http://purl.org/dc/elements/1.1/" schemaLocation="epub-opf.xsd"/>
+  <xsd:import namespace="http://www.w3.org/XML/1998/namespace" schemaLocation="xml.xsd"/>
+  <xsd:element name="package">
+    <xsd:complexType>
+      <xsd:sequence>
+        <xsd:element ref="opf:metadata"/>
+        <xsd:element ref="opf:manifest"/>
+        <xsd:element ref="opf:spine"/>
+        <xsd:element minOccurs="0" ref="opf:guide"/>
+        <xsd:element minOccurs="0" ref="opf:bindings"/>
+        <xsd:element minOccurs="0" maxOccurs="unbounded" ref="opf:collection"/>
+      </xsd:sequence>
+      <xsd:attribute name="unique-identifier" use="required"/>
+      <xsd:attribute name="version" use="required">
+        <xsd:simpleType>
+          <xsd:restriction base="xsd:token">
+            <xsd:enumeration value="3.0"/>
+          </xsd:restriction>
+        </xsd:simpleType>
+      </xsd:attribute>
+      <xsd:attribute name="id"/>
+      <xsd:attribute name="dir">
+        <xsd:simpleType>
+          <xsd:restriction base="xsd:token">
+            <xsd:enumeration value="ltr"/>
+            <xsd:enumeration value="rtl"/>
+          </xsd:restriction>
+        </xsd:simpleType>
+      </xsd:attribute>
+      <xsd:attribute ref="xml:lang"/>
+      <xsd:attribute name="prefix"/>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="metadata">
+    <xsd:complexType>
+      <xsd:choice minOccurs="0" maxOccurs="unbounded">
+        <xsd:element ref="dc:identifier"/>
+        <xsd:element ref="dc:title"/>
+        <xsd:element ref="dc:language"/>
+        <xsd:element ref="dc:creator"/>
+        <xsd:element ref="dc:publisher"/>
+        <xsd:element ref="dc:date"/>
+        <xsd:element ref="dc:contributor"/>
+        <xsd:element ref="dc:coverage"/>
+        <xsd:element ref="dc:description"/>
+        <xsd:element ref="dc:format"/>
+        <xsd:element ref="dc:relation"/>
+        <xsd:element ref="dc:rights"/>
+        <xsd:element ref="dc:source"/>
+        <xsd:element ref="dc:subject"/>
+        <xsd:element ref="dc:type"/>
+        <xsd:element ref="opf:meta"/>
+        <xsd:element ref="opf:link"/>
+      </xsd:choice>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="meta">
+    <xsd:complexType mixed="true">
+      <xsd:attribute name="property"/>
+      <xsd:attribute name="refines"/>
+      <xsd:attribute name="scheme"/>
+      <xsd:attribute name="id"/>
+      <xsd:attribute name="dir">
+        <xsd:simpleType>
+          <xsd:restriction base="xsd:token">
+            <xsd:enumeration value="ltr"/>
+            <xsd:enumeration value="rtl"/>
+          </xsd:restriction>
+        </xsd:simpleType>
+      </xsd:attribute>
+      <xsd:attribute ref="xml:lang"/>
+      <xsd:attribute name="name"/>
+      <xsd:attribute name="content"/>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="link">
+    <xsd:complexType>
+      <xsd:attribute name="rel" use="required"/>
+      <xsd:attribute name="href" use="required" type="xsd:anyURI"/>
+      <xsd:attribute name="media-type"/>
+      <xsd:attribute name="id"/>
+      <xsd:attribute name="properties"/>
+      <xsd:attribute name="refines"/>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="manifest">
+    <xsd:complexType>
+      <xsd:sequence>
+        <xsd:element maxOccurs="unbounded" ref="opf:item"/>
+      </xsd:sequence>
+      <xsd:attribute name="id"/>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="item">
+    <xsd:complexType>
+      <xsd:attribute name="id"/>
+      <xsd:attribute name="href" use="required" type="xsd:anyURI"/>
+      <xsd:attribute name="media-type" use="required"/>
+      <xsd:attribute name="fallback"/>
+      <xsd:attribute name="media-overlay"/>
+      <xsd:attribute name="properties"/>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="spine">
+    <xsd:complexType>
+      <xsd:sequence>
+        <xsd:element maxOccurs="unbounded" ref="opf:itemref"/>
+      </xsd:sequence>
+      <xsd:attribute name="page-progression-direction">
+        <xsd:simpleType>
+          <xsd:restriction base="xsd:token">
+            <xsd:enumeration value="default"/>
+            <xsd:enumeration value="ltr"/>
+            <xsd:enumeration value="rtl"/>
+          </xsd:restriction>
+        </xsd:simpleType>
+      </xsd:attribute>
+      <xsd:attribute name="id"/>
+      <xsd:attribute name="toc"/>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="itemref">
+    <xsd:complexType>
+      <xsd:attribute name="idref" use="required"/>
+      <xsd:attribute name="linear">
+        <xsd:simpleType>
+          <xsd:restriction base="xsd:token">
+            <xsd:enumeration value="yes"/>
+            <xsd:enumeration value="no"/>
+          </xsd:restriction>
+        </xsd:simpleType>
+      </xsd:attribute>
+      <xsd:attribute name="properties"/>
+      <xsd:attribute name="id"/>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="collection">
+    <xsd:complexType>
+      <xsd:sequence>
+        <xsd:element minOccurs="0" ref="opf:metadata"/>
+        <xsd:element minOccurs="0" maxOccurs="unbounded" ref="opf:collection"/>
+        <xsd:element minOccurs="0" maxOccurs="unbounded" ref="opf:link"/>
+      </xsd:sequence>
+      <xsd:attribute name="role" use="required"/>
+      <xsd:attribute name="id"/>
+      <xsd:attribute name="dir">
+        <xsd:simpleType>
+          <xsd:restriction base="xsd:token">
+            <xsd:enumeration value="ltr"/>
+            <xsd:enumeration value="rtl"/>
+          </xsd:restriction>
+        </xsd:simpleType>
+      </xsd:attribute>
+      <xsd:attribute ref="xml:lang"/>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="guide">
+    <xsd:complexType>
+      <xsd:sequence>
+        <xsd:element maxOccurs="unbounded" ref="opf:reference"/>
+      </xsd:sequence>
+      <xsd:attribute name="id"/>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="reference">
+    <xsd:complexType>
+      <xsd:attribute name="id"/>
+      <xsd:attribute name="type"/>
+      <xsd:attribute name="title"/>
+      <xsd:attribute name="href" type="xsd:anyURI"/>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="bindings">
+    <xsd:complexType>
+      <xsd:sequence>
+        <xsd:element maxOccurs="unbounded" ref="opf:mediaType"/>
+      </xsd:sequence>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="mediaType">
+    <xsd:complexType>
+      <xsd:attribute name="media-type"/>
+      <xsd:attribute name="handler"/>
+    </xsd:complexType>
+  </xsd:element>
+</xsd:schema>
