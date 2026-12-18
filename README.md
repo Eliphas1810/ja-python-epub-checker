@@ -30,4 +30,4 @@ By .jar of "Trang" of "RELAX NG", from .rnc to .xsd.
 
 　RELAX NGのTrangの.jarで、.rncから.xsdへ変換しました。
 
-　HTMLエスケープし忘れをチェックできます。
+　HTMLエスケープし忘れもチェックできます。
