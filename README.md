@@ -29,3 +29,5 @@ By .jar of "Trang" of "RELAX NG", from .rnc to .xsd.
 　*日本語表記です。*
 
 　RELAX NGのTrangの.jarで、.rncから.xsdへ変換しました。
+
+　HTMLエスケープし忘れをチェックできます。
