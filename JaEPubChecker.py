@@ -180,11 +180,10 @@ def check_epub():
 
 
                     if re.match("^.+\\.[xX][hH][tT]$|^.+\\.[hH][tT][mM][lL]?$", epub_zip_path) != None:
-                        message_string_var.set("NG: 電子書籍(ePub)であるzipファイル内に拡張子が推奨の.xhtmlではない(X)HTMLファイルが存在します。")
-                        current_epub_string_var.set(current_epub)
-                        current_file_string_var.set(current_file)
-                        current_line_string_var.set("")
-                        return
+                        print("")
+                        print("WARNING: 電子書籍(ePub)であるzipファイル内に拡張子が推奨の.xhtmlではない(X)HTMLファイルが存在します。")
+                        print(current_epub)
+                        print(current_file)
 
 
                 # mimetypeファイルをチェック
@@ -241,6 +240,9 @@ def check_epub():
                     opf_path_list.append(rootfile.attrib["full-path"])
 
                 if 2 <= len(opf_path_list):
+                    print("")
+                    print(current_epub)
+                    print(current_file)
                     print("WARNING: META-INF/container.xmlのrootfile要素タグのfull-path属性によるopfの指定が複数存在します。エラーの可能性が有ります。")
 
 
@@ -267,31 +269,43 @@ def check_epub():
                     dc_date_list = opf_dom.xpath("//dc:date", namespaces={"dc": "http://purl.org/dc/elements/1.1/"})
                     for dc_date in dc_date_list:
                         dc_date_text = dc_date.text
-                        if re.match("^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$", dc_date_text) is None:
-                            print("WARNING: opfのdc:date要素タグの内容が例えば2001-02-03T04:05:06Zという推奨の形式ではありません。エラーの可能性が有ります。")
+                        if re.match("^[0-9]{4}-?[0-9]{2}-?[0-9]{2}T[0-9]{2}:?[0-9]{2}:?[0-9]{2}([\\.,][0-9]{1,3})?Z$|^[0-9]{4}-?[0-9]{2}-?[0-9]{2}T[0-9]{2}:?[0-9]{2}:?[0-9]{2}([\\.,][0-9]{1,3})?[+-][0-9]{2}:?[0-9]{2}$", dc_date_text) is None:
+                            print("")
+                            print(current_epub)
+                            print(current_file)
+                            print("WARNING: opfのdc:date要素タグの内容がISO 8601形式ではありません。エラーの可能性が有ります。")
                             print(dc_date_text)
 
 
                     opf_item_href_list = []
+                    content_document_opf_item_id_list = []
                     item_list = opf_dom.xpath("//opf:item", namespaces={"opf": "http://www.idpf.org/2007/opf"})
                     for item in item_list:
                         uri = item.attrib["href"]
                         mime_type = item.attrib["media-type"]
+                        item_id = item.attrib["id"]
 
                         opf_item_href_list.append(uri)
 
 
                         if (uri in zip_file_namelist) is False and (("/" + uri) in zip_file_namelist) is False:
+                            print("")
+                            print(current_epub)
+                            print(current_file)
                             print("WARNING: opfのitem要素タグのhrefに指定のファイルが電子書籍(ePub)であるzipファイル内に無いです。エラーの可能性が有ります。")
+                            print(uri)
 
 
-                        if re.match("^.+\\.[xX][hH][tT][mM][lL]$", uri) != None:
+                        if re.match("^.+\\.[xX][hH][tT]([mM][lL])?$|^.+\\.[hH][tT][mM][lL]?$", uri) != None:
                             if mime_type != "application/xhtml+xml":
                                 message_string_var.set("NG: opfのitem要素タグのmedia-type属性値が誤っています。")
                                 current_epub_string_var.set(current_epub)
                                 current_file_string_var.set(current_file)
                                 current_line_string_var.set(uri + ": " + "application/xhtml+xml: " + mime_type)
                                 return
+
+                            else:
+                                content_document_opf_item_id_list.append(item_id)
 
                         elif re.match("^.+\\.[pP][nN][gG]$", uri) != None:
                             if mime_type != "image/png":
@@ -340,13 +354,6 @@ def check_epub():
                                 current_file_string_var.set(current_file)
                                 current_line_string_var.set(uri + ": " + "text/css: " + mime_type)
                                 return
-
-                        elif re.match("^.+\\.[xX][hH][tT]$|^.+\\.[hH][tT][mM][lL]?$", uri) != None:
-                            message_string_var.set("NG: opfのitem要素タグに拡張子が推奨の.xhtmlではない(X)HTMLファイルが指定されています。")
-                            current_epub_string_var.set(current_epub)
-                            current_file_string_var.set(current_file)
-                            current_line_string_var.set(uri)
-                            return
 
 
                     for zip_file_path in zip_file_namelist:
@@ -421,6 +428,31 @@ def check_epub():
                         return
 
 
+                    nav_id = nav_item_list[0].attrib["id"]
+
+                    idref_list = []
+                    itemref_list = opf_dom.xpath("//opf:itemref", namespaces={"opf": "http://www.idpf.org/2007/opf"})
+                    for itemref in itemref_list:
+                        idref = itemref.attrib["idref"]
+
+                        idref_list.append(idref)
+
+                        if (idref in content_document_opf_item_id_list) is False:
+                            message_string_var.set("NG: opfで、itemref要素タグのidref属性値で指定のidが、item要素タグのid属性値に無いです。")
+                            current_epub_string_var.set(current_epub)
+                            current_file_string_var.set(current_file)
+                            current_line_string_var.set(idref)
+                            return
+
+                    for content_document_opf_item_id in content_document_opf_item_id_list:
+                        if (content_document_opf_item_id in idref_list) is False and content_document_opf_item_id != nav_id:
+                            print("")
+                            print(current_epub)
+                            print(current_file)
+                            print("WARNING: opfで、item要素タグのid属性値が、itemref要素タグのidref属性値で指定されていません。エラーの可能性が有ります。")
+                            print(content_document_opf_item_id)
+
+
                     current_file = epub_zip_nav_path
 
                     nav_xml = ""
@@ -454,9 +486,9 @@ def check_epub():
                         link_list.append(a.attrib["href"])
 
                     for link in link_list:
-                        if re.match("^([^#]+\\.xhtml)#([^#]+)$", link) != None:
-                            destination_xhtml_path = re.sub("^([^#]+\\.xhtml)#([^#]+)$", "\\1", link)
-                            destination_id = re.sub("^([^#]+\\.xhtml)#([^#]+)$", "\\2", link)
+                        if re.match("^([^#]+\\.x?htm?l?)#([^#]+)$", link) != None:
+                            destination_xhtml_path = re.sub("^([^#]+\\.x?htm?l?)#([^#]+)$", "\\1", link)
+                            destination_id = re.sub("^([^#]+\\.x?htm?l?)#([^#]+)$", "\\2", link)
 
                             epub_zip_destination_xhtml_path = ""
                             if destination_xhtml_path in zip_file_namelist:
@@ -499,6 +531,9 @@ def check_epub():
 
 
                         else:
+                            print("")
+                            print(current_epub)
+                            print(current_file)
                             print("WARNING: navigation document内のリンク先のURIが外部リソースかエラーの可能性が有ります。")
                             print(link)
 
@@ -511,7 +546,7 @@ def check_epub():
                     #
                     # nav.xhtmlを含む
                     #
-                    if re.match("^.+\\.[xX][hH][tT][mM][lL]$", file_name) != None:
+                    if re.match("^.+\\.[xX][hH][tT]([mM][lL])?$|^.+\\.[hH][tT][mM][lL]?$", file_name) != None:
 
                         xhtml = ""
                         with zip_file.open(file_name) as file:
