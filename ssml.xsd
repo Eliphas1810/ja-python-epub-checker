@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="https://www.w3.org/2001/10/synthesis" xmlns:ssml="https://www.w3.org/2001/10/synthesis" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">
+  <xsd:import namespace="http://www.idpf.org/2007/ops" schemaLocation="epub.xsd"/>
+  <xsd:import namespace="http://www.w3.org/1999/xhtml" schemaLocation="epub-xhtml5.xsd"/>
+  <xsd:import namespace="http://www.w3.org/XML/1998/namespace" schemaLocation="xml.xsd"/>
+  <xsd:import namespace="http://www.w3.org/1999/xhtml" schemaLocation="epub-nav.xsd"/>
+  <xsd:attribute name="ph"/>
+  <xsd:attribute name="alphabet"/>
+</xsd:schema>

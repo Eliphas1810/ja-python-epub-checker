@@ -112,6 +112,8 @@ namespace xml = "http://www.w3.org/XML/1998/namespace"
 
 namespace epub = "http://www.idpf.org/2007/ops"
 
+namespace ssml = "https://www.w3.org/2001/10/synthesis"
+
 
 
 
@@ -261,7 +263,10 @@ GlobalAttributes =
     attribute onwebkitmouseforcedown { text }?,
     attribute onwebkitmouseforceup { text }?,
     attribute onwebkitmouseforcewillbegin { text }?,
-    attribute onwheel { text }?
+    attribute onwheel { text }?,
+    attribute epub:type { text }?,
+    attribute ssml:ph { text }?,
+    attribute ssml:alphabet { text }?
 
 
 
@@ -333,6 +338,7 @@ start = Html
 Html = element html {
     GlobalAttributes,
     attribute version { text }?,
+    attribute epub:prefix { text }?,
 
     Head,
     Body
@@ -500,7 +506,6 @@ Article = element article {
 
 Nav = element nav {
     GlobalAttributes,
-    attribute epub:type { text }?,
 
     (Flow | text)+
 }

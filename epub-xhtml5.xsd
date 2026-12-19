@@ -95,9 +95,10 @@
   mathタグ
   を新規追加
 -->
-<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://www.w3.org/1999/xhtml" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://www.w3.org/1999/xhtml" xmlns:ssml="https://www.w3.org/2001/10/synthesis" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">
   <xsd:import namespace="http://www.idpf.org/2007/ops" schemaLocation="epub.xsd"/>
   <xsd:import namespace="http://www.w3.org/XML/1998/namespace" schemaLocation="xml.xsd"/>
+  <xsd:import namespace="https://www.w3.org/2001/10/synthesis" schemaLocation="ssml.xsd"/>
   <xsd:attributeGroup name="GlobalAttributes">
     <xsd:attribute name="id" type="xsd:ID"/>
     <xsd:attribute name="class" type="xsd:NMTOKENS"/>
@@ -364,6 +365,9 @@
     <xsd:attribute name="onwebkitmouseforceup"/>
     <xsd:attribute name="onwebkitmouseforcewillbegin"/>
     <xsd:attribute name="onwheel"/>
+    <xsd:attribute ref="epub:type"/>
+    <xsd:attribute ref="ssml:ph"/>
+    <xsd:attribute ref="ssml:alphabet"/>
   </xsd:attributeGroup>
   <xsd:group name="MetaData">
     <xsd:choice>
@@ -476,7 +480,12 @@
     区分
     
   -->
-  <xsd:element name="Sectioning" abstract="true"/>
+  <xsd:element name="Sectioning" abstract="true">
+    <xsd:complexType mixed="true">
+      <xsd:group minOccurs="0" maxOccurs="unbounded" ref="xhtml:Flow"/>
+      <xsd:attributeGroup ref="xhtml:GlobalAttributes"/>
+    </xsd:complexType>
+  </xsd:element>
   <!--
     見出し
     
@@ -700,6 +709,7 @@
       </xsd:sequence>
       <xsd:attributeGroup ref="xhtml:GlobalAttributes"/>
       <xsd:attribute name="version"/>
+      <xsd:attribute ref="epub:prefix"/>
     </xsd:complexType>
   </xsd:element>
   <xsd:element name="head" substitutionGroup="xhtml:Others">
@@ -1036,25 +1046,9 @@
       <xsd:attributeGroup ref="xhtml:GlobalAttributes"/>
     </xsd:complexType>
   </xsd:element>
-  <xsd:element name="article" substitutionGroup="xhtml:Sectioning">
-    <xsd:complexType mixed="true">
-      <xsd:group minOccurs="0" maxOccurs="unbounded" ref="xhtml:Flow"/>
-      <xsd:attributeGroup ref="xhtml:GlobalAttributes"/>
-    </xsd:complexType>
-  </xsd:element>
-  <xsd:element name="nav" substitutionGroup="xhtml:Sectioning">
-    <xsd:complexType mixed="true">
-      <xsd:group minOccurs="0" maxOccurs="unbounded" ref="xhtml:Flow"/>
-      <xsd:attributeGroup ref="xhtml:GlobalAttributes"/>
-      <xsd:attribute ref="epub:type"/>
-    </xsd:complexType>
-  </xsd:element>
-  <xsd:element name="aside" substitutionGroup="xhtml:Sectioning">
-    <xsd:complexType mixed="true">
-      <xsd:group minOccurs="0" maxOccurs="unbounded" ref="xhtml:Flow"/>
-      <xsd:attributeGroup ref="xhtml:GlobalAttributes"/>
-    </xsd:complexType>
-  </xsd:element>
+  <xsd:element name="article" substitutionGroup="xhtml:Sectioning"/>
+  <xsd:element name="nav" substitutionGroup="xhtml:Sectioning"/>
+  <xsd:element name="aside" substitutionGroup="xhtml:Sectioning"/>
   <xsd:element name="footer">
     <xsd:complexType mixed="true">
       <xsd:choice minOccurs="0" maxOccurs="unbounded">
@@ -1147,12 +1141,7 @@
       <xsd:attributeGroup ref="xhtml:GlobalAttributes"/>
     </xsd:complexType>
   </xsd:element>
-  <xsd:element name="section" substitutionGroup="xhtml:Sectioning">
-    <xsd:complexType mixed="true">
-      <xsd:group minOccurs="0" maxOccurs="unbounded" ref="xhtml:Flow"/>
-      <xsd:attributeGroup ref="xhtml:GlobalAttributes"/>
-    </xsd:complexType>
-  </xsd:element>
+  <xsd:element name="section" substitutionGroup="xhtml:Sectioning"/>
   <xsd:element name="p">
     <xsd:complexType mixed="true">
       <xsd:group minOccurs="0" maxOccurs="unbounded" ref="xhtml:Phrasing"/>

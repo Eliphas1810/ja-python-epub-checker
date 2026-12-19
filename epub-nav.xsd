@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://www.w3.org/1999/xhtml" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://www.w3.org/1999/xhtml" xmlns:ssml="https://www.w3.org/2001/10/synthesis" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">
   <xsd:import namespace="http://www.idpf.org/2007/ops" schemaLocation="epub.xsd"/>
   <xsd:import namespace="http://www.w3.org/XML/1998/namespace" schemaLocation="xml.xsd"/>
+  <xsd:import namespace="https://www.w3.org/2001/10/synthesis" schemaLocation="ssml.xsd"/>
   <xsd:attributeGroup name="GlobalAttributes">
     <xsd:attribute name="id" type="xsd:ID"/>
     <xsd:attribute name="class" type="xsd:NMTOKENS"/>
@@ -268,6 +269,9 @@
     <xsd:attribute name="onwebkitmouseforceup"/>
     <xsd:attribute name="onwebkitmouseforcewillbegin"/>
     <xsd:attribute name="onwheel"/>
+    <xsd:attribute ref="epub:type"/>
+    <xsd:attribute ref="ssml:ph"/>
+    <xsd:attribute ref="ssml:alphabet"/>
   </xsd:attributeGroup>
   <xsd:group name="MetaData">
     <xsd:choice>
@@ -952,8 +956,274 @@
         <xsd:element minOccurs="0" ref="xhtml:Heading"/>
         <xsd:element ref="xhtml:ol"/>
       </xsd:sequence>
-      <xsd:attributeGroup ref="xhtml:GlobalAttributes"/>
+      <xsd:attribute name="id" type="xsd:ID"/>
+      <xsd:attribute name="class" type="xsd:NMTOKENS"/>
+      <xsd:attribute name="style"/>
+      <xsd:attribute name="title"/>
+      <xsd:attribute ref="xml:lang"/>
+      <xsd:attribute name="accesskey"/>
+      <xsd:attribute name="anchor"/>
+      <xsd:attribute name="autocapitalize">
+        <xsd:simpleType>
+          <xsd:restriction base="xsd:token">
+            <xsd:enumeration value="none"/>
+            <xsd:enumeration value="off"/>
+            <xsd:enumeration value="sentences"/>
+            <xsd:enumeration value="on"/>
+            <xsd:enumeration value="words"/>
+            <xsd:enumeration value="characters"/>
+          </xsd:restriction>
+        </xsd:simpleType>
+      </xsd:attribute>
+      <xsd:attribute name="autocorrect">
+        <xsd:simpleType>
+          <xsd:restriction base="xsd:token">
+            <xsd:enumeration value=""/>
+            <xsd:enumeration value="on"/>
+            <xsd:enumeration value="off"/>
+          </xsd:restriction>
+        </xsd:simpleType>
+      </xsd:attribute>
+      <xsd:attribute name="autofocus">
+        <xsd:simpleType>
+          <xsd:restriction base="xsd:token">
+            <xsd:enumeration value="autofocus"/>
+          </xsd:restriction>
+        </xsd:simpleType>
+      </xsd:attribute>
+      <xsd:attribute name="contenteditable">
+        <xsd:simpleType>
+          <xsd:restriction base="xsd:token">
+            <xsd:enumeration value="true"/>
+            <xsd:enumeration value="false"/>
+            <xsd:enumeration value="plaintext-only"/>
+          </xsd:restriction>
+        </xsd:simpleType>
+      </xsd:attribute>
+      <xsd:attribute name="dir">
+        <xsd:simpleType>
+          <xsd:restriction base="xsd:token">
+            <xsd:enumeration value="ltr"/>
+            <xsd:enumeration value="rtl"/>
+            <xsd:enumeration value="auto"/>
+          </xsd:restriction>
+        </xsd:simpleType>
+      </xsd:attribute>
+      <xsd:attribute name="draggable">
+        <xsd:simpleType>
+          <xsd:restriction base="xsd:token">
+            <xsd:enumeration value="true"/>
+            <xsd:enumeration value="false"/>
+          </xsd:restriction>
+        </xsd:simpleType>
+      </xsd:attribute>
+      <xsd:attribute name="enterkeyhint">
+        <xsd:simpleType>
+          <xsd:restriction base="xsd:token">
+            <xsd:enumeration value="enter"/>
+            <xsd:enumeration value="done"/>
+            <xsd:enumeration value="go"/>
+            <xsd:enumeration value="next"/>
+            <xsd:enumeration value="previous"/>
+            <xsd:enumeration value="search"/>
+            <xsd:enumeration value="send"/>
+          </xsd:restriction>
+        </xsd:simpleType>
+      </xsd:attribute>
+      <xsd:attribute name="exportparts"/>
+      <xsd:attribute name="hidden">
+        <xsd:simpleType>
+          <xsd:restriction base="xsd:token">
+            <xsd:enumeration value=""/>
+            <xsd:enumeration value="hidden"/>
+            <xsd:enumeration value="until-found"/>
+          </xsd:restriction>
+        </xsd:simpleType>
+      </xsd:attribute>
+      <xsd:attribute name="inert">
+        <xsd:simpleType>
+          <xsd:restriction base="xsd:token">
+            <xsd:enumeration value="inert"/>
+          </xsd:restriction>
+        </xsd:simpleType>
+      </xsd:attribute>
+      <xsd:attribute name="inputmode">
+        <xsd:simpleType>
+          <xsd:restriction base="xsd:token">
+            <xsd:enumeration value="none"/>
+            <xsd:enumeration value="text"/>
+            <xsd:enumeration value="decimal"/>
+            <xsd:enumeration value="numeric"/>
+            <xsd:enumeration value="tel"/>
+            <xsd:enumeration value="search"/>
+            <xsd:enumeration value="email"/>
+            <xsd:enumeration value="url"/>
+          </xsd:restriction>
+        </xsd:simpleType>
+      </xsd:attribute>
+      <xsd:attribute name="is"/>
+      <xsd:attribute name="itemid"/>
+      <xsd:attribute name="itemprop"/>
+      <xsd:attribute name="itemscope"/>
+      <xsd:attribute name="itemtype"/>
+      <xsd:attribute name="lang" type="xsd:language"/>
+      <xsd:attribute name="nonce"/>
+      <xsd:attribute name="part"/>
+      <xsd:attribute name="popover">
+        <xsd:simpleType>
+          <xsd:restriction base="xsd:token">
+            <xsd:enumeration value=""/>
+            <xsd:enumeration value="popover"/>
+            <xsd:enumeration value="auto"/>
+            <xsd:enumeration value="hint"/>
+            <xsd:enumeration value="manual"/>
+          </xsd:restriction>
+        </xsd:simpleType>
+      </xsd:attribute>
+      <xsd:attribute name="role"/>
+      <xsd:attribute name="slot"/>
+      <xsd:attribute name="spellcheck">
+        <xsd:simpleType>
+          <xsd:restriction base="xsd:token">
+            <xsd:enumeration value="true"/>
+            <xsd:enumeration value="false"/>
+          </xsd:restriction>
+        </xsd:simpleType>
+      </xsd:attribute>
+      <xsd:attribute name="tabindex" type="xsd:integer"/>
+      <xsd:attribute name="translate">
+        <xsd:simpleType>
+          <xsd:restriction base="xsd:token">
+            <xsd:enumeration value=""/>
+            <xsd:enumeration value="yes"/>
+            <xsd:enumeration value="no"/>
+          </xsd:restriction>
+        </xsd:simpleType>
+      </xsd:attribute>
+      <xsd:attribute name="virtualkeyboardpolicy"/>
+      <xsd:attribute name="writingsuggestions">
+        <xsd:simpleType>
+          <xsd:restriction base="xsd:token">
+            <xsd:enumeration value="true"/>
+            <xsd:enumeration value="false"/>
+          </xsd:restriction>
+        </xsd:simpleType>
+      </xsd:attribute>
+      <xsd:attribute name="onabort"/>
+      <xsd:attribute name="onanimationcancel"/>
+      <xsd:attribute name="onanimationend"/>
+      <xsd:attribute name="onanimationiteration"/>
+      <xsd:attribute name="onanimationstart"/>
+      <xsd:attribute name="onauxclick"/>
+      <xsd:attribute name="onbeforeinput"/>
+      <xsd:attribute name="onbeforematch"/>
+      <xsd:attribute name="onbeforetoggle"/>
+      <xsd:attribute name="onblur"/>
+      <xsd:attribute name="oncancel"/>
+      <xsd:attribute name="oncanplay"/>
+      <xsd:attribute name="oncanplaythrough"/>
+      <xsd:attribute name="onchange"/>
+      <xsd:attribute name="onclick"/>
+      <xsd:attribute name="onclose"/>
+      <xsd:attribute name="oncommand"/>
+      <xsd:attribute name="oncontentvisibilityautostatechange"/>
+      <xsd:attribute name="oncontextlost"/>
+      <xsd:attribute name="oncontextmenu"/>
+      <xsd:attribute name="oncontextrestored"/>
+      <xsd:attribute name="oncopy"/>
+      <xsd:attribute name="oncuechange"/>
+      <xsd:attribute name="oncut"/>
+      <xsd:attribute name="ondblclick"/>
+      <xsd:attribute name="ondrag"/>
+      <xsd:attribute name="ondragend"/>
+      <xsd:attribute name="ondragenter"/>
+      <xsd:attribute name="ondragleave"/>
+      <xsd:attribute name="ondragover"/>
+      <xsd:attribute name="ondragstart"/>
+      <xsd:attribute name="ondrop"/>
+      <xsd:attribute name="ondurationchange"/>
+      <xsd:attribute name="onemptied"/>
+      <xsd:attribute name="onended"/>
+      <xsd:attribute name="onerror"/>
+      <xsd:attribute name="onfocus"/>
+      <xsd:attribute name="onfocusin"/>
+      <xsd:attribute name="onfocusout"/>
+      <xsd:attribute name="onformdata"/>
+      <xsd:attribute name="onfullscreenchange"/>
+      <xsd:attribute name="onfullscreenerror"/>
+      <xsd:attribute name="ongesturechange"/>
+      <xsd:attribute name="ongestureend"/>
+      <xsd:attribute name="ongesturestart"/>
+      <xsd:attribute name="ongotpointercapture"/>
+      <xsd:attribute name="oninput"/>
+      <xsd:attribute name="oninvalid"/>
+      <xsd:attribute name="onkeydown"/>
+      <xsd:attribute name="onkeypress"/>
+      <xsd:attribute name="onkeyup"/>
+      <xsd:attribute name="onload"/>
+      <xsd:attribute name="onloadeddata"/>
+      <xsd:attribute name="onloadedmetadata"/>
+      <xsd:attribute name="onloadstart"/>
+      <xsd:attribute name="onlostpointercapture"/>
+      <xsd:attribute name="onmousedown"/>
+      <xsd:attribute name="onmouseenter"/>
+      <xsd:attribute name="onmouseleave"/>
+      <xsd:attribute name="onmousemove"/>
+      <xsd:attribute name="onmouseout"/>
+      <xsd:attribute name="onmouseover"/>
+      <xsd:attribute name="onmouseup"/>
+      <xsd:attribute name="onmousewheel"/>
+      <xsd:attribute name="onpaste"/>
+      <xsd:attribute name="onpause"/>
+      <xsd:attribute name="onplay"/>
+      <xsd:attribute name="onplaying"/>
+      <xsd:attribute name="onpointercancel"/>
+      <xsd:attribute name="onpointerdown"/>
+      <xsd:attribute name="onpointerenter"/>
+      <xsd:attribute name="onpointerleave"/>
+      <xsd:attribute name="onpointermove"/>
+      <xsd:attribute name="onpointerout"/>
+      <xsd:attribute name="onpointerover"/>
+      <xsd:attribute name="onpointerrawupdate"/>
+      <xsd:attribute name="onpointerup"/>
+      <xsd:attribute name="onprogress"/>
+      <xsd:attribute name="onratechange"/>
+      <xsd:attribute name="onreset"/>
+      <xsd:attribute name="onresize"/>
+      <xsd:attribute name="onscroll"/>
+      <xsd:attribute name="onscrollend"/>
+      <xsd:attribute name="onscrollsnapchange"/>
+      <xsd:attribute name="onscrollsnapchanging"/>
+      <xsd:attribute name="onsecuritypolicyviolation"/>
+      <xsd:attribute name="onseeked"/>
+      <xsd:attribute name="onseeking"/>
+      <xsd:attribute name="onselect"/>
+      <xsd:attribute name="onselectionchange"/>
+      <xsd:attribute name="onselectstart"/>
+      <xsd:attribute name="onslotchange"/>
+      <xsd:attribute name="onstalled"/>
+      <xsd:attribute name="onsubmit"/>
+      <xsd:attribute name="onsuspend"/>
+      <xsd:attribute name="ontimeupdate"/>
+      <xsd:attribute name="ontoggle"/>
+      <xsd:attribute name="ontouchcancel"/>
+      <xsd:attribute name="ontouchend"/>
+      <xsd:attribute name="ontouchmove"/>
+      <xsd:attribute name="ontouchstart"/>
+      <xsd:attribute name="ontransitioncancel"/>
+      <xsd:attribute name="ontransitionend"/>
+      <xsd:attribute name="ontransitionrun"/>
+      <xsd:attribute name="ontransitionstart"/>
+      <xsd:attribute name="onvolumechange"/>
+      <xsd:attribute name="onwaiting"/>
+      <xsd:attribute name="onwebkitmouseforcechanged"/>
+      <xsd:attribute name="onwebkitmouseforcedown"/>
+      <xsd:attribute name="onwebkitmouseforceup"/>
+      <xsd:attribute name="onwebkitmouseforcewillbegin"/>
+      <xsd:attribute name="onwheel"/>
       <xsd:attribute ref="epub:type" use="required"/>
+      <xsd:attribute ref="ssml:ph"/>
+      <xsd:attribute ref="ssml:alphabet"/>
     </xsd:complexType>
   </xsd:element>
   <xsd:element name="aside" substitutionGroup="xhtml:Sectioning">
