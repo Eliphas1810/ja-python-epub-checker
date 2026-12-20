@@ -105,6 +105,6 @@ By .jar of "Trang" of "RELAX NG", from .rnc to .xsd.
 
 　opfのitem要素タグのhref属性値で指定されているファイルが無い場合は警告を標準出力します。
 
-　opfで、item要素タグのid属性値が、itemref要素タグのidref属性値で指定されていない場合は警告を標準出力します。
+　opfで、.xhtmlの、item要素タグのid属性値が、itemref要素タグのidref属性値で指定されていない場合は警告を標準出力します。
 
 　ePub navigation document内のリンク先のURIがxxx.xhtml#id形式ではない場合は警告を標準出力します。
