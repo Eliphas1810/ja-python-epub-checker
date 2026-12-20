@@ -56,7 +56,11 @@ By .jar of "Trang" of "RELAX NG", from .rnc to .xsd.
 
 　電子書籍(ePub)内にMETA-INF/container.xmlが無い場合はエラーを画面に表示します。
 
+　META-INF/container.xmlがePub3の.xsdに反する場合はエラーを画面に表示します。(※英語で表示されます。)
+
 　META-INF/container.xmlで指定されているopfが無い場合はエラーを画面に表示します。
+
+　opfがePub3の.xsdに反する場合はエラーを画面に表示します。(※英語で表示されます。)
 
 　.xhtml、.png、.jpeg、.gif、.svg、.mp3、.cssファイルの、opfのitem要素タグのmedia-type属性値が誤っている場合はエラーを画面に表示します。
 
