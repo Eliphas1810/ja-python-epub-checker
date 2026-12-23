@@ -665,7 +665,7 @@ def check_epub():
                                 current_file_string_var.set(current_file)
                                 current_line_string_var.set(line)
                                 return
-                            elif re.search("&[^#aqgl]", line):
+                            elif re.search("&[^#aqgl]|&$", line):
                                 message_string_var.set("NG: &がHTMLエスケープされていません。")
                                 current_epub_string_var.set(current_epub)
                                 current_file_string_var.set(current_file)
