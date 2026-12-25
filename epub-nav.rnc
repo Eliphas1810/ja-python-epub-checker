@@ -1397,7 +1397,7 @@ Data = element data {
 }
 
 
-Datalist = element data {
+Datalist = element datalist {
     GlobalAttributes,
 
     ((Phrasing | text)+ | Option*)
